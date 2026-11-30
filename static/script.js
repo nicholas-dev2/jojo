@@ -28,8 +28,77 @@ function registerButtons(inicio, fim, lista, radical) {
     }
 }
 
-function editar(protagonista) {
+function collectData() {
+
+    const dados = {
+        nome: formulario.elements["nome"].value,
+
+        imagem: formulario.elements["imagem"].value,
+
+        descricao_imagem: formulario.elements["descricao_imagem"].value,
+
+        resumo: formulario.elements["descricao"].value,
+
+        secoes: [
+            {
+                titulo: formulario.elements["tituloSecao"].value,
+
+                descricao: formulario.elements["descricaoSecao"].value,
+
+                tipo_lista: formulario.elements["tipoLista"].value,
+
+                habilidades: []
+            }
+        ]
+    };
+
+    for (let i = 0; i < 4; i++) {
+
+        dados.secoes[0].habilidades.push({
+
+            titulo: formulario.elements[`habilidades[${i}][titulo]`].value,
+
+            descricao: formulario.elements[`habilidades[${i}][descricao]`].value
+
+        });
+
+    }
+
+    return dados;
+}
+
+async function editar(protagonista) {
+
+    let dados = await searchData(protagonista);
+
+    tituloPainel.textContent = `Painel de Edição - ${dados.nome}`;
+
+    formulario.elements["nome"].value = dados.nome;
+    formulario.elements["imagem"].value = dados.imagem;
+    formulario.elements["descricao_imagem"].value = dados["descrição_imagem"];;
+
+    formulario.elements["descricao"].value = dados.resumo;
+
+    formulario.elements["tituloSecao"].value = dados.secoes[0].titulo;
+    formulario.elements["descricaoSecao"].value = dados.secoes[0].descricao;
+
+    formulario.elements["tipoLista"].value = dados.secoes[0].tipo_lista;
+
+    for (let i = 0; i < 4; i++) {
+
+        formulario.elements[`habilidades[${i}][titulo]`].value =
+            dados.secoes[0].habilidades[i].titulo;
+
+        formulario.elements[`habilidades[${i}][descricao]`].value =
+            dados.secoes[0].habilidades[i].descricao;
+
+    }
+
     painelEdicao.style.display = "block";
+}
+
+function saveData() {
+    
 }
 
 const caminho = window.location.pathname
@@ -37,6 +106,8 @@ const indexNavigation = new Array();
 const baseNavigation = new Array();
 const navigation = document.getElementById("navigation");
 
+let formulario = document.getElementById("formEdicao");
+let tituloPainel = document.getElementById("titulo-painel");
 let painelEdicao = document.getElementById("painel");
 let nome = document.getElementById("nome");
 let imagem = document.getElementById("imagem");
@@ -84,8 +155,8 @@ if (protagonistas.includes(caminho.slice(1))) {
 if (caminho === "/editor") {
     const editores = new Array();
 
-    for (let i = 0; i < 6; i++) {
-        editores.push(document.getElementById(`editar${i + 1}`));
+    for (let i = 1; i < 7; i++) {
+        editores.push(document.getElementById(`editar${i}`));
     }
 
     for (let i = 0; i < 6; i++) {

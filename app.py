@@ -1,7 +1,9 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, request
 import os
 from flaskr.database import get_db, close_db, init_db_command
 from flaskr.seed import fill_db_command
+import json
+from pathlib import Path
 
 def create_app(test_config=None):
     app = Flask(__name__, instance_relative_config=True)
@@ -70,6 +72,17 @@ def create_app(test_config=None):
     def editor():
         return render_template('admin/editor.html')
 
+    @app.route('/api/editar/<protagonista>')
+    def editar(protagonista):
+        dados = request.get_json()
+
+        caminho = Path("data") / f"{protagonista}.json"
+
+        with open(caminho, "w", encoding="utf-8") as arquivo:
+            json.dump(dados, arquivo, ensure_ascii=False, indent=4)
+
+        return jsonify({"mensagem": "Dados atualizados com sucesso!"})
+    
     return app
 
 if __name__ == "__main__":

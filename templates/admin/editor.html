@@ -37,7 +37,7 @@
                 </section>
                 <section>
                     <h2>Giorno</h2>
-                    <button class="id">Editar</button>
+                    <button id="editar5">Editar</button>
                     <button>Excluir</button>
       
                 </section>
@@ -52,12 +52,24 @@
                     <button>Editar</button>
                     <button>Excluir</button>
                 </section>
-
-
+                
                 <section class="painel-edicao" id="painel">
-                    <h2>Painel de edição</h2>
+                    <h2 id="titulo-painel">Painel de edição</h2>
 
                     <form id="formEdicao">
+
+                        <fieldset>
+                            <legend>Identificação do protagonista</legend>
+
+                            <label for="nome">Nome:</label>
+                            <input type="text" id="nome" name="nome">
+
+                            <label for="imagem">Caminho da imagem:</label>
+                            <input type="text" id="imagem" name="imagem">
+
+                            <label for="descricaoImagem">Descrição da imagem:</label>
+                            <textarea id="descricaoImagem" name="descricao_imagem"></textarea>
+                        </fieldset>
 
                         <fieldset>
                             <legend>Informações do protagonista</legend>
@@ -124,12 +136,23 @@
                                 <label for="descricaoHabilidade3">Descrição:</label>
                                 <textarea id="descricaoHabilidade3" name="habilidades[2][descricao]"></textarea>
                             </div>
+
+                            <div class="habilidade">
+                                <h3>Habilidade 4</h3>
+
+                                <label for="tituloHabilidade4">Título:</label>
+                                <input type="text" id="tituloHabilidade4" name="habilidades[3][titulo]">
+
+                                <label for="descricaoHabilidade4">Descrição:</label>
+                                <textarea id="descricaoHabilidade4" name="habilidades[3][descricao]"></textarea>
+                            </div>
                         </fieldset>
 
                         <button type="submit">Salvar alterações</button>
 
                     </form>
                 </section>
+
             </article>
         </main>
     </body>
