@@ -1,7 +1,7 @@
 from flask import Flask, render_template, jsonify, request
 import os
 from flaskr.database import get_db, close_db, init_db_command
-from flaskr.seed import fill_db_command
+from flaskr.seed import fill_db_command, fill_db
 import json
 from pathlib import Path
 
@@ -72,7 +72,7 @@ def create_app(test_config=None):
     def editor():
         return render_template('admin/editor.html')
 
-    @app.route('/api/editar/<protagonista>')
+    @app.route('/api/editar/<protagonista>', methods=['POST'])
     def editar(protagonista):
         dados = request.get_json()
 
@@ -81,7 +81,7 @@ def create_app(test_config=None):
         with open(caminho, "w", encoding="utf-8") as arquivo:
             json.dump(dados, arquivo, ensure_ascii=False, indent=4)
 
-        return jsonify({"mensagem": "Dados atualizados com sucesso!"})
+        fill_db()
     
     return app
 

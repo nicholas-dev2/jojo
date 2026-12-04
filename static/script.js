@@ -92,13 +92,22 @@ async function editar(protagonista) {
         formulario.elements[`habilidades[${i}][descricao]`].value =
             dados.secoes[0].habilidades[i].descricao;
 
+        protagonistaAtual = protagonista;
     }
 
     painelEdicao.style.display = "block";
 }
 
-function saveData() {
-    
+async function saveData() {
+    const dados = collectData();
+
+    const resposta = await fetch(`/api/editar/${protagonistaAtual}`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(dados)
+    });
 }
 
 const caminho = window.location.pathname
@@ -130,10 +139,7 @@ const protagonistas = [
 
 registerButtons(2, 8, baseNavigation, "link");
 
-if (caminho === "/") {
-    registerButtons(1, 7, indexNavigation, "nav-");
-    navigation.style.display='none';
-} else if (caminho != "/" && caminho != "/editor") {
+if (caminho != "/" && caminho != "/editor") {
     destacar(protagonistas.indexOf(caminho.slice(1)));
 }
 
@@ -153,6 +159,7 @@ if (protagonistas.includes(caminho.slice(1))) {
 }
 
 if (caminho === "/editor") {
+    let protagonistaAtual = null;
     const editores = new Array();
 
     for (let i = 1; i < 7; i++) {
@@ -162,4 +169,6 @@ if (caminho === "/editor") {
     for (let i = 0; i < 6; i++) {
         editores[i].addEventListener("click", () => editar(protagonistas[i]));
     }
+
+    document.getElementById('enviar').addEventListener('click', () => saveData())
 }

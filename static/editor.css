@@ -1,0 +1,51 @@
+:root {
+    /*CORES*/
+    --background: #160D1D;
+    --background-secondary: #2B1238;
+    --primary: #46025F;
+    --primary-light: #71368A;
+    --primary-lighter: #B88ACB;
+    --text-primary: #FFFFFF;
+    --text-secondary: #E5D6ED;
+
+    /*ESPAÇAMENTO*/
+    --spacing-pp: 4px;
+    --spacing-p: 8px;
+    --spacing-m: 16px;
+    --spacing-g: 24px;
+    --spacing-xg: 32px;
+    --spacing-xgg: 48px;
+    --spacing-2xgg: 64px;
+
+    /*BORDAS*/
+    --border-thin: 1px;
+    --border-medium: 2px;
+    --radius-p: 4px;
+    --radius-m: 8px;
+    --radius-g: 12px;
+    --radius-xgg: 20px;
+    --radius-full: 50%;
+
+    /*TEXTO*/
+    --titulo: 70px;
+    --subtitulo: 40px;
+    --intertitulo: 20px;
+    --texto: 15px;
+}
+
+body {
+    background-image: linear-gradient(
+        var(--background),
+        var(--background-secondary)
+    );
+    color: var(--text-primary);
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+#painel {
+    display: none;
+}

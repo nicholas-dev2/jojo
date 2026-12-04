@@ -9,13 +9,10 @@
     </head>
 
     <body>
-        <header>
+        <header id="header">
             <figure>
                 <a href="{{ url_for('home')  }}"><img src="{{ url_for('static', filename='imagens/logo.png' )}}" alt="Logo de JoJo's" id="logo"></a>
             </figure>
-        </header>
-
-        <main>
             <nav id="navigation">
                 <a href="{{ url_for('home') }}" class="nav-link" id="link1">Home</a>
                 <a href="{{ url_for('personagem', nome='jonathan') }}" class="nav-link" id="link2">Jonathan</a>
@@ -24,11 +21,15 @@
                 <a href="{{ url_for('personagem', nome='josuke') }}" class="nav-link" id="link5">Josuke</a>
                 <a href="{{ url_for('personagem', nome='giorno') }}" class="nav-link" id="link6">Giorno</a>
                 <a href="{{ url_for('personagem', nome='jolyne') }}" class="nav-link" id="link7">Jolyne</a>
+                <hr>
             </nav>
+        </header>
+
+        <main>
             {% block content %}
             {% endblock %}
         </main>
-        <footer>
+        <footer id="footer">
             <p class="text-footer">Site desenvolvido para fins educacionais.</p>
             <p class="text-footer">Contato:</p><address>nicholas.m@escolar.ifrn.edu.br/kaio.manoel@escolar.ifrn.edu.br</address>
         </footer>

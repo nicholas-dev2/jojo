@@ -1,27 +1,28 @@
 {% extends "base.html" %}
 
 {% block content %}
+    <article id="layout">
+        <section id="conteiner-resumo">
+            <h2 class="titulo" id="nome"></h2>
+            <p class="texto" id="resumo"></p>
+        </section>
 
-    <section class="conteiner">
-        <h2 class="subtitulo" id="nome"></h2>
         <figure class="card-layout2">
             <img src="" class="imagem" alt="" id="imagem">
-            <figcaption class="texto" id="resumo"></figcaption>
-            <h3 class="intertitulo" id="tituloSecao"></h3>
-            <p class="texto" id="descricaoSecao"></p>
         </figure>
-    </section>
 
-    <section class="conteiner">    
-        <ul class="power-list">
-            <li class="power-item" id="habilidade1"></li>
+        <section id="habilidades">
+            <h3 class="intertitulo" id="tituloSecao"></h3>
+            <p class="texto" id="descricaoSecao"></p>    
+            <ul class="power-list">
+                <li class="power-item" id="habilidade1"></li>
 
-            <li class="power-item" id="habilidade2"></li>
+                <li class="power-item" id="habilidade2"></li>
 
-            <li class="power-item" id="habilidade3"></li>
+                <li class="power-item" id="habilidade3"></li>
 
-            <li class="power-item" id="habilidade4"></li>
-        </ul>
-    </section>
-
+                <li class="power-item" id="habilidade4"></li>
+            </ul>
+        </section>
+    </article>
 {% endblock %}

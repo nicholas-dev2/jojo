@@ -1,37 +1,72 @@
 {% extends "base.html" %}
 
+{% block title %}
+    Início
+{% endblock %}
+
 {% block content %}
-    <section class="conteiner">
+    <section id="introdução">
         <h1 class="titulo">Jojo's Bizarre Adventure</h1>
+        <h2 class="subtitulo">Wiki dos Protagonistas</h2>
         <p class="texto">A história de JoJo's Bizarre Adventure acompanha a saga multigeracional da família Joestar em sua luta constante contra forças sobrenaturais e vilões excêntricos. Escrita e ilustrada por Hirohiko Araki, a obra se divide em várias partes independentes, onde cada arco foca em um novo descendente da linhagem — carinhosamente apelidado de "JoJo".</p>
     </section>
-    <nav class="nav-home" id="nav-home">
-        <h3 class="subtitulo" style="margin-top: 30px;">Protagonistas de Jojo's Bizarre Adventure</h3>
+    <nav id="nav-home">
+        <h3 class="subtitulo">Protagonistas de Jojo's Bizarre Adventure</h3>
         <article id="imagens">
             <figure class="card">
-                <a href="{{ url_for('personagem', nome='jonathan') }}" id="nav-1"><img class="protagonista" src="{{ url_for('static', filename='imagens/jonathan_icon.png') }}"></a>
-                <figcaption class="nome-personagem"><b>Jonathan</b></figcaption>
-            </figure class="card">
-            <figure class="card">
-                <a href="{{ url_for('personagem', nome='joseph') }}" id="nav-2"><img class="protagonista" src="{{ url_for('static', filename='imagens/joseph_icon.png') }}"></a>
-                <figcaption class="nome-personagem"><b>Joseph</b></figcaption>
+                <a href="{{ url_for('personagem', nome='jonathan') }}" id="nav-1">
+                    <img class="protagonista" src="{{ url_for('static', filename='imagens/jonathan_icon.png') }}">
+                    <figcaption class="nome-personagem">
+                        <h3 class="intertitulo">Jonathan Joestar</h3>
+                        <p class="texto">Parte 1 - Phantom Blood</p>
+                    </figcaption>
+                </a>
             </figure>
             <figure class="card">
-                <a href="{{ url_for('personagem', nome='jotaro') }}" id="nav-3"><img class="protagonista" src="{{ url_for('static', filename='imagens/jotaro_icon.png') }}"></a>
-                <figcaption class="nome-personagem"><b>Jotaro</b></figcaption>
+                <a href="{{ url_for('personagem', nome='joseph') }}" id="nav-2">
+                    <img class="protagonista" src="{{ url_for('static', filename='imagens/joseph_icon.png') }}">
+                    <figcaption class="nome-personagem">
+                        <h3 class="intertitulo">Joseph Joestar</h3>
+                        <p class="texto">Parte 2 - Battle Tendency</p>
+                    </figcaption>
+                </a>
             </figure>
             <figure class="card">
-                <a href="{{ url_for('personagem', nome='josuke') }}" id="nav-4"><img class="protagonista" src="{{ url_for('static', filename='imagens/josuke_icon.webp') }}"></a>
-                <figcaption class="nome-personagem"><b>Josuke</b></figcaption>
+                <a href="{{ url_for('personagem', nome='jotaro') }}" id="nav-3">
+                    <img class="protagonista" src="{{ url_for('static', filename='imagens/jotaro_icon.png') }}">
+                    <figcaption class="nome-personagem">
+                        <h3 class="intertitulo">Jotaro Kujo</h3>
+                        <p class="texto">Parte 3 - Stardust Crusaders</p>
+                    </figcaption>
+                </a>
             </figure>
             <figure class="card">
-                <a href="{{ url_for('personagem', nome='giorno') }}" id="nav-5"><img class="protagonista" src="{{ url_for('static', filename='imagens/giorno_icon.webp') }}"></a>
-                <figcaption class="nome-personagem"><b>Giorno</b></figcaption>
+                <a href="{{ url_for('personagem', nome='josuke') }}" id="nav-4">
+                    <img class="protagonista" src="{{ url_for('static', filename='imagens/josuke_icon.webp') }}"> <figcaption class="nome-personagem">
+                        <h3 class="intertitulo">Josuke Higashikata</h3>
+                        <p class="texto">Parte 4 - Diamond is Unbreakable</p>
+                    </figcaption>
+                </a>
             </figure>
             <figure class="card">
-                <a href="{{ url_for('personagem', nome='jolyne') }}" id="nav-6"><img class="protagonista" src="{{ url_for('static', filename='imagens/jolyne_icon.png') }}"></a>
-                <figcaption class="nome-personagem"><b>Jolyne</b></figcaption>
+                <a href="{{ url_for('personagem', nome='giorno') }}" id="nav-5">
+                    <img class="protagonista" src="{{ url_for('static', filename='imagens/giorno_icon.png') }}">
+                    <figcaption class="nome-personagem">
+                        <h3 class="intertitulo">Giorno Giovanna</h3>
+                        <p class="texto">Parte 5 - Golden Wind</p>
+                    </figcaption>
+                </a>
             </figure>
-        </nav>
-    </article>
+            <figure class="card">
+                <a href="{{ url_for('personagem', nome='jolyne') }}" id="nav-6">
+                    <img class="protagonista" src="{{ url_for('static', filename='imagens/jolyne_icon.png') }}">
+                    <figcaption class="nome-personagem">
+                        <h3 class="intertitulo">Jolyne Cujoh</h3>
+                        <p class="texto">Parte 6 - Stone Ocean</p>
+                    </figcaption>
+                </a>
+            </figure>
+        </article>
+    </nav>
+    
 {% endblock %}
