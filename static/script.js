@@ -11,14 +11,32 @@ function destacar(indice) {
 
 function fillData(dados) {
     nome.textContent = dados.nome;
-    imagem.src=`/static/imagens/${dados.imagem}`;
+    imagem.src = `/static/imagens/${dados.imagem}`;
     resumo.textContent = dados.resumo;
+
     tituloSecao.textContent = dados.secoes[0].titulo;
     descricacaoSecao.textContent = dados.secoes[0].descricao;
-    habilidade1.textContent = dados.secoes[0].habilidades[0].titulo + ": " + dados.secoes[0].habilidades[0].descricao;
-    habilidade2.textContent = dados.secoes[0].habilidades[1].titulo + ": " + dados.secoes[0].habilidades[1].descricao;
-    habilidade3.textContent = dados.secoes[0].habilidades[2].titulo + ": " + dados.secoes[0].habilidades[2].descricao;
-    habilidade4.textContent = dados.secoes[0].habilidades[3].titulo + ": " + dados.secoes[0].habilidades[3].descricao;
+
+    const tipoLista = dados.secoes[0].tipo_lista;
+
+    const lista = document.createElement(tipoLista);
+    lista.classList.add("power-list");
+
+    for (let i = 0; i < dados.secoes[0].habilidades.length; i++) {
+        const item = document.createElement("li");
+
+        item.classList.add("power-item");
+        item.id = `habilidade${i + 1}`;
+
+        item.textContent =
+            dados.secoes[0].habilidades[i].titulo + ": " +
+            dados.secoes[0].habilidades[i].descricao;
+
+        lista.appendChild(item);
+    }
+
+    listaHabilidades.innerHTML = "";
+    listaHabilidades.appendChild(lista);
 }
 
 function registerButtons(inicio, fim, lista, radical) {
@@ -71,11 +89,18 @@ async function editar(protagonista) {
 
     let dados = await searchData(protagonista);
 
+    console.log("Valor recebido:", dados.descricao_imagem);
+
+    console.log(
+        "Campo encontrado:",
+        formulario.elements["descricao_imagem"]
+    );
+
     tituloPainel.textContent = `Painel de Edição - ${dados.nome}`;
 
     formulario.elements["nome"].value = dados.nome;
     formulario.elements["imagem"].value = dados.imagem;
-    formulario.elements["descricao_imagem"].value = dados["descrição_imagem"];;
+    formulario.elements["descricao_imagem"].value = dados["descricao_imagem"];
 
     formulario.elements["descricao"].value = dados.resumo;
 
@@ -101,7 +126,7 @@ async function editar(protagonista) {
 async function saveData() {
     const dados = collectData();
 
-    const resposta = await fetch(`/api/editar/${protagonistaAtual}`, {
+    const resposta = await fetch(`/edit/${protagonistaAtual}`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
@@ -123,10 +148,7 @@ let imagem = document.getElementById("imagem");
 let resumo = document.getElementById("resumo");
 let tituloSecao = document.getElementById("tituloSecao");
 let descricacaoSecao = document.getElementById("descricaoSecao");
-let habilidade1 = document.getElementById("habilidade1");
-let habilidade2 = document.getElementById("habilidade2");
-let habilidade3 = document.getElementById("habilidade3");
-let habilidade4 = document.getElementById("habilidade4");
+let listaHabilidades = document.getElementById("lista-habilidades");
 
 const protagonistas = [
     "jonathan",
@@ -139,7 +161,7 @@ const protagonistas = [
 
 registerButtons(2, 8, baseNavigation, "link");
 
-if (caminho != "/" && caminho != "/editor") {
+if (protagonistas.includes(caminho.slice(1))) {
     destacar(protagonistas.indexOf(caminho.slice(1)));
 }
 
@@ -147,7 +169,7 @@ if (caminho != "/" && caminho != "/editor") {
 for (let i = 0; i < 6; i++) {
     if (caminho === "/") {
         indexNavigation[i].addEventListener("click", () => searchData(protagonistas[i]));
-    } else if (caminho != "/editor") {
+    } else if (caminho != "/edit/editor") {
         baseNavigation[i].addEventListener("click", () => searchData(protagonistas[i]));
     }
 }
@@ -158,8 +180,9 @@ if (protagonistas.includes(caminho.slice(1))) {
     });
 }
 
-if (caminho === "/editor") {
-    let protagonistaAtual = null;
+let protagonistaAtual = null;
+
+if (caminho === "/edit/editor") {
     const editores = new Array();
 
     for (let i = 1; i < 7; i++) {

@@ -25,63 +25,14 @@ def create_app(test_config=None):
     app.cli.add_command(init_db_command)
     app.cli.add_command(fill_db_command)
 
-    @app.route('/')
-    def home():
-        return render_template('index.html')
-    
-    @app.route('/<nome>')
-    def personagem(nome):
-        return render_template(
-            'personagem.html',
-            nome=nome
-        )
+    from flaskr.blueprints.main import routes as main_routes
+    from flaskr.blueprints.api import routes as api_routes
+    from flaskr.blueprints.edit import routes as admin_routes
 
-    @app.route('/api/<nome>')
-    def buscar_personagem(nome):
-        db = get_db()
+    app.register_blueprint(main_routes.bp)
+    app.register_blueprint(api_routes.bp)
+    app.register_blueprint(admin_routes.bp)
 
-        protagonista = db.execute('SELECT * FROM personagens WHERE slug = ?', 
-            (nome,)).fetchone()
-        
-        if protagonista is None:
-            return jsonify({'erro': 'Personagem não encontrado'}), 404
-        
-        secoes = db.execute(
-            'SELECT * FROM secoes WHERE personagem_id = ?',
-        (protagonista['id'],)).fetchall()
-
-        resultado = dict(protagonista)
-        resultado['secoes'] = []
-
-        for secao in secoes:
-            habilidades = db.execute(
-                'SELECT * FROM habilidades WHERE secao_id = ?',
-                (secao['id'],)
-            ).fetchall()
-
-            secao_dict = dict(secao)
-            secao_dict['habilidades'] = [
-                dict(habilidade) for habilidade in habilidades
-            ]
-
-            resultado['secoes'].append(secao_dict)
-
-        return jsonify(resultado)
-
-    @app.route('/editor')
-    def editor():
-        return render_template('admin/editor.html')
-
-    @app.route('/api/editar/<protagonista>', methods=['POST'])
-    def editar(protagonista):
-        dados = request.get_json()
-
-        caminho = Path("data") / f"{protagonista}.json"
-
-        with open(caminho, "w", encoding="utf-8") as arquivo:
-            json.dump(dados, arquivo, ensure_ascii=False, indent=4)
-
-        fill_db()
     
     return app
 

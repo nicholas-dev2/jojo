@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap');
+
 :root {
     /*CORES*/
     --background: #160D1D;
@@ -39,13 +41,63 @@ body {
         var(--background-secondary)
     );
     color: var(--text-primary);
+    font-family: 'Cinzel', sans-serif;
+    margin: 0;
 }
 
 main {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--spacing-g);
+    justify-content: center;
+    padding: var(--spacing-g);
+}
+
+header {
+    background-color: var(--primary);
+    text-align: center;
+    padding: var(--spacing-p);
+    width: 100%;
+}
+
+.titulo {
+    font-size: var(--titulo);
+    margin: 0;
+}
+
+.subtitulo {
+    font-size: var(--subtitulo);
+    margin: 0;
 }
 
 #painel {
     display: none;
+}
+
+.container {
+    border: 2px solid var(--primary-lighter);
+    box-shadow: 0 0 10px var(--primary-lighter);
+    padding: var(--spacing-xgg);
+    border-radius: 10px;
+    width: 60%;
+    background-color: var(--primary-light);
+    margin: var(--spacing-g);
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: var(--spacing-m)
+}
+
+.button {
+    border: none;
+    background-color: var(--background-secondary);
+    color: var(--text-primary);
+    padding: var(--spacing-g);
+    font-size: 200%;
+    border-radius: var(--radius-g);
+    transition: transform 0.3s ease;
+}
+
+.button:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px var(--primary-lighter);
 }
