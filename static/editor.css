@@ -47,10 +47,10 @@ body {
 
 main {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: var(--spacing-g);
+    grid-template-columns: 1fr 1.5fr;
     justify-content: center;
     padding: var(--spacing-g);
+    gap: var(--spacing-2xgg);
 }
 
 header {
@@ -67,11 +67,12 @@ header {
 
 .subtitulo {
     font-size: var(--subtitulo);
-    margin: 0;
+    margin: 0 var(--spacing-m) 0 var(--spacing-m);
 }
 
-#painel {
-    display: none;
+.intertitulo{
+    font-size: var(--intertitulo);
+    margin: 0 var(--spacing-m) 0 var(--spacing-m);
 }
 
 .container {
@@ -79,12 +80,12 @@ header {
     box-shadow: 0 0 10px var(--primary-lighter);
     padding: var(--spacing-xgg);
     border-radius: 10px;
-    width: 60%;
+    width: 90%;
     background-color: var(--primary-light);
-    margin: var(--spacing-g);
     display: grid;
     grid-template-columns: 1.7fr 1fr;
-    gap: var(--spacing-m)
+    gap: var(--spacing-m);
+    align-self: center;
 }
 
 .button {
@@ -95,9 +96,57 @@ header {
     font-size: 200%;
     border-radius: var(--radius-g);
     transition: transform 0.3s ease;
+    align-self: center;
 }
 
 .button:hover {
     transform: translateY(-8px);
     box-shadow: 0 0 30px var(--primary-lighter);
+}
+
+#painel {
+    border: 2px solid var(--primary-lighter);
+    box-shadow: 0 0 10px var(--primary-lighter);
+    padding: var(--spacing-xgg);
+    border-radius: 10px;
+    width: 90%;
+    background-color: var(--primary-light);
+    display: none;
+    text-align: left;
+    justify-content: center;
+}
+
+.campo {
+    border: none;
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+input, textarea {
+    height: fit-content;
+    border: 2px solid var(--background);
+    border-radius: var(--radius-m);
+    margin-top: var(--spacing-m);
+    margin-bottom: var(--spacing-m);
+    font-size: var(--intertitulo);
+    font-family: 'Roboto', sans-serif;
+    box-sizing: border-box;
+    padding: var(--spacing-m);
+}
+
+.habilidade {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.botoes {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--spacing-m);
+    align-self: start;
+    align-content: start;
+}
+
+label {
+    margin: 0 var(--spacing-m) 0 var(--spacing-m);
 }

@@ -11,7 +11,7 @@
         </header>
 
         <main>
-            <article>
+            <article class="botoes">
                 <section class="container">
                     <h1 class="titulo">Jonathan</h1>
                     <button id="editar1" class="button">Editar</button>
@@ -44,43 +44,43 @@
             </article>
 
             <article id="painel">
-                <h2 id="titulo-painel">Painel de edição</h2>
+                <h2 id="titulo-painel" class="subtitulo">Painel de edição</h2>
                 <form id="formEdicao">
 
-                    <fieldset>
-                        <legend>Identificação do protagonista</legend>
+                    <fieldset class="campo">
+                        <legend class="subtitulo">Identificação do protagonista</legend>
 
-                        <label for="nome">Nome:</label>
+                        <label for="nome" class="intertitulo">Nome:</label>
                         <input type="text" id="nome" name="nome">
 
-                        <label for="imagem">Caminho da imagem:</label>
+                        <label for="imagem" class="intertitulo">Caminho da imagem:</label>
                         <input type="text" id="imagem" name="imagem">
 
-                        <label for="descricaoImagem">Descrição da imagem:</label>
+                        <label for="descricaoImagem" class="intertitulo">Descrição da imagem:</label>
                         <textarea id="descricaoImagem" name="descricao_imagem"></textarea>
                     </fieldset>
 
-                    <fieldset>
-                        <legend>Informações do protagonista</legend>
+                    <fieldset class="campo">
+                        <legend class="subtitulo">Informações do protagonista</legend>
 
-                        <label for="descricao">Descrição:</label>
+                        <label for="descricao" class="intertitulo">Descrição:</label>
                         <textarea id="descricao" name="descricao"></textarea>
                     </fieldset>
 
-                    <fieldset>
-                        <legend>Informações da seção</legend>
+                    <fieldset class="campo">
+                        <legend class="subtitulo">Informações da seção</legend>
 
-                        <label for="tituloSecao">Título da seção:</label>
+                        <label for="tituloSecao" class="intertitulo">Título da seção:</label>
                         <input type="text" id="tituloSecao" name="tituloSecao">
 
-                        <label for="descricaoSecao">Descrição da seção:</label>
+                        <label for="descricaoSecao" class="intertitulo">Descrição da seção:</label>
                         <textarea id="descricaoSecao" name="descricaoSecao"></textarea>
                     </fieldset>
 
-                    <fieldset>
-                        <legend>Configurações da lista</legend>
+                    <fieldset class="campo">
+                        <legend class="subtitulo">Configurações da lista</legend>
 
-                        <p>Tipo de lista:</p>
+                        <p class="intertitulo">Tipo de lista:</p>
 
                         <label for="listaUl">
                             <input type="radio" id="listaUl" name="tipoLista" value="ul" checked>
@@ -93,51 +93,51 @@
                         </label>
                     </fieldset>
 
-                    <fieldset>
-                        <legend>Habilidades</legend>
+                    <fieldset class="campo">
+                        <legend class="subtitulo">Habilidades</legend>
 
-                        <div class="habilidade">
-                            <h3>Habilidade 1</h3>
+                        <section class="habilidade">
+                            <h3 class="intertitulo">Habilidade 1</h3>
 
                             <label for="tituloHabilidade1">Título:</label>
                             <input type="text" id="tituloHabilidade1" name="habilidades[0][titulo]">
 
                             <label for="descricaoHabilidade1">Descrição:</label>
                             <textarea id="descricaoHabilidade1" name="habilidades[0][descricao]"></textarea>
-                        </div>
+                        </section>
 
-                        <div class="habilidade">
-                            <h3>Habilidade 2</h3>
+                        <section class="habilidade">
+                            <h3 class="intertitulo">Habilidade 2</h3>
 
                             <label for="tituloHabilidade2">Título:</label>
                             <input type="text" id="tituloHabilidade2" name="habilidades[1][titulo]">
 
                             <label for="descricaoHabilidade2">Descrição:</label>
                             <textarea id="descricaoHabilidade2" name="habilidades[1][descricao]"></textarea>
-                        </div>
+                        </section>
 
-                        <div class="habilidade">
-                            <h3>Habilidade 3</h3>
+                        <section class="habilidade">
+                            <h3 class="intertitulo">Habilidade 3</h3>
 
                             <label for="tituloHabilidade3">Título:</label>
                             <input type="text" id="tituloHabilidade3" name="habilidades[2][titulo]">
 
                             <label for="descricaoHabilidade3">Descrição:</label>
                             <textarea id="descricaoHabilidade3" name="habilidades[2][descricao]"></textarea>
-                        </div>
+                        </section>
 
-                        <div class="habilidade">
-                            <h3>Habilidade 4</h3>
+                        <section class="habilidade">
+                            <h3 class="intertitulo">Habilidade 4</h3>
 
                             <label for="tituloHabilidade4">Título:</label>
                             <input type="text" id="tituloHabilidade4" name="habilidades[3][titulo]">
 
                             <label for="descricaoHabilidade4">Descrição:</label>
                             <textarea id="descricaoHabilidade4" name="habilidades[3][descricao]"></textarea>
-                        </div>
+                        </section>
                     </fieldset>
 
-                    <button type="submit" id="enviar">Salvar alterações</button>
+                    <button type="submit" id="enviar" class="button">Salvar alterações</button>
 
                 </form>
             </article>

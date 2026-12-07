@@ -89,13 +89,6 @@ async function editar(protagonista) {
 
     let dados = await searchData(protagonista);
 
-    console.log("Valor recebido:", dados.descricao_imagem);
-
-    console.log(
-        "Campo encontrado:",
-        formulario.elements["descricao_imagem"]
-    );
-
     tituloPainel.textContent = `Painel de Edição - ${dados.nome}`;
 
     formulario.elements["nome"].value = dados.nome;
@@ -120,7 +113,11 @@ async function editar(protagonista) {
         protagonistaAtual = protagonista;
     }
 
-    painelEdicao.style.display = "block";
+    if (painelEdicao.style.display === "none") {
+        painelEdicao.style.display = "block";
+    } else {
+        painelEdicao.style.display = "none";
+    }
 }
 
 async function saveData() {
